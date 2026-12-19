@@ -1,6 +1,6 @@
 {
 'use strict';
-const VERSION='0.3.0';
+const VERSION='0.3.1';
 const C=E.C,$=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mean=E.u.mean,sec=ms=>(ms/1000).toFixed(1)+'s',fmt=E.u.fmt;
