@@ -1,6 +1,6 @@
 {
 'use strict';
-const VERSION='0.3.1';
+const VERSION='0.3.2';
 const C=E.C,$=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mean=E.u.mean,sec=ms=>(ms/1000).toFixed(1)+'s',fmt=E.u.fmt;
@@ -78,6 +78,8 @@ function startRound(o){
     ${keypad(set?`<div class="tools"><button id="clr">Clear</button><button id="skip">Show answer</button></div>`:'')}`;
   $('quit').onclick=()=>{stop();R=null;toast('Round discarded');renderHome()};
   if(set){$('clr').onclick=()=>{if(R&&!R.busy){R.input='';paint()}};$('skip').onclick=reveal}
+  // no clock, time bar or live score on screen during a timed round; a bonus set keeps its question count
+  $('round').classList.toggle('notime',!set);$('round').classList.toggle('noclock',!!set);
   show('round');next();R.timer=setInterval(tick,200);tick();
 }
 function genProblem(){if(R.type==='targeted')return E.genFor(R.tag);if(R.set)return E.gen(R.tier);if(R.type==='baseline')return E.gen(E.u.pick(E.L1));return E.pickRandom(R.w)}
